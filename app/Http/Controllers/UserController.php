@@ -17,8 +17,11 @@ class UserController extends Controller
         ]);
 
         if(Auth::attempt ($cradintial)){
-            return view('welcome');
+            return inertia('pages/dashboards/admin_dashboard');
         }
+        return back()->withErrors([
+            'email' => 'Invalid email or password.',
+        ])->onlyInput('email');
     }
 
     public function index()
