@@ -1,6 +1,6 @@
 
 <script setup>
-    import { Head, useForm } from '@inertiajs/vue3';
+    import { Head, useForm , Link} from '@inertiajs/vue3';
 
     const form = useForm({
         email: '',

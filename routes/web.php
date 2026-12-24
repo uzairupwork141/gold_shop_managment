@@ -1,37 +1,44 @@
+
 <?php
 
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-use Symfony\Bundle\FrameworkBundle\Routing\Router;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
 
+// Login page
 Route::get('loginpage', function () {
-    return inertia('auth/login');
-});
+    return Inertia::render('auth/login');
+})->name('login');
 
-
+// Register pagea 
 Route::get('registerpage', function () {
-    return inertia('auth/register');
-});
+    return Inertia::render('auth/register');
+})->name('register');
 
+// Login submission
+Route::post('/login', [UserController::class, 'login'])
+    ->name('login.submit');
 
+// Protected routes
+Route::middleware(['auth'])->group(function () {
 
-
-Route::post('login', [UserController::class, 'login']);
-
-Route::middleware('auth')->group(function () {
-
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
+    // Admin dashboard
+    Route::get('/', function () {
+        return Inertia::render('dashboards/admin_dashboard');
     })->name('dashboard');
 
+    // Logout
     Route::post('/logout', function (Request $request) {
 
         Auth::logout();
 
         $request->session()->invalidate();
+
         $request->session()->regenerateToken();
 
-        return redirect('auth/login');
+        return redirect()->route('login');
 
     })->name('logout');
 
