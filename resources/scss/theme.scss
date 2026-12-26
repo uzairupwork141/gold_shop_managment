@@ -1,0 +1,33 @@
+// Change these to rebrand the whole app
+$primary: #1f4e5f;
+$secondary: #5f6f76;
+$success: #2e7d4f;
+$warning: #e0a100;
+$danger: #b83a3a;
+$body-bg: #f5f7f8;
+$border-radius: .5rem;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+.app-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.app-header { height: 60px; }
+.app-body { flex: 1; display: flex; }
+.app-main { flex: 1; min-width: 0; }
+.app-sidebar { width: 240px; flex-shrink: 0; background: #fff; border-right: 1px solid $border-color; }
+.app-sidebar .nav-link { color: $body-color; border-radius: $border-radius; }
+.app-sidebar .nav-link.active { background: $primary; color: #fff; }
+.app-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1040; }
+
+@include media-breakpoint-down(lg) {
+  .app-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 1045; transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .app-sidebar.open { transform: none; visibility: visible; }
+}
+@include media-breakpoint-down(md) {
+  .table-stack thead { display: none; }
+  .table-stack tr { display: block; padding: .5rem 0; border-bottom: 1px solid $border-color; }
+  .table-stack td { display: flex; justify-content: space-between; gap: 1rem; border: 0; text-align: right; }
+  .table-stack td::before { content: attr(data-label); font-weight: 600; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .app-sidebar { transition: none; } }

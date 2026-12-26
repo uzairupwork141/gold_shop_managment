@@ -1,8 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
-
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -17,12 +18,53 @@ class UserController extends Controller
         ]);
 
         if(Auth::attempt ($cradintial)){
-            return inertia('pages/dashboards/admin_dashboard');
+          return redirect('/');
         }
         return back()->withErrors([
             'email' => 'Invalid email or password.',
         ])->onlyInput('email');
     }
+
+    public function registeruser(Request $request)
+    {
+        $validated = $request->validate([
+
+            'name'      => ['required', 'string', 'max:255'],
+
+            'email'     => [
+                'required',
+                'email', 
+                'max:255',
+                'unique:users,email'
+            ],
+
+            'password'  => [
+                'required',
+                'confirmed',
+                'min:8'
+            ],
+
+        ]);
+
+        $user = User::create([
+
+            'name' => $validated['name'],
+
+            'email' => $validated['email'],
+
+            'password' => Hash::make(
+                $validated['password']
+            ),
+
+        ]);
+ 
+        Auth::login($user);
+
+        $request->session()->regenerate();
+
+        return redirect('/');
+    }
+
 
     public function index()
     {

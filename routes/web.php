@@ -21,6 +21,7 @@ Route::get('registerpage', function () {
 Route::post('/login', [UserController::class, 'login'])
     ->name('login.submit');
 
+Route::post('register', [UserController::class, 'registeruser']);
 // Protected routes
 Route::middleware(['auth'])->group(function () {
 
