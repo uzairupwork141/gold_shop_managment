@@ -1,27 +1,28 @@
 
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// Login page
-Route::get('loginpage', function () {
-    return Inertia::render('auth/login');
-})->name('login');
 
-// Register pagea 
-Route::get('registerpage', function () {
-    return Inertia::render('auth/register');
-})->name('register');
-
-// Login submission
-Route::post('/login', [UserController::class, 'login'])
+Route::middleware('guest')->group(function () {
+    Route::get('loginpage', function () {
+        return Inertia::render('auth/login');
+    })->name('login');
+    Route::post('/login', [UserController::class, 'login'])
     ->name('login.submit');
 
-Route::post('register', [UserController::class, 'registeruser']);
+    Route::get('registerpage', function () {
+        return Inertia::render('auth/register');
+    })->name('register');
+
+    Route::post('register', [UserController::class, 'registeruser']);
+
+});
 // Protected routes
 Route::middleware(['auth'])->group(function () {
 
@@ -30,8 +31,13 @@ Route::middleware(['auth'])->group(function () {
         return Inertia::render('dashboards/admin_dashboard');
     })->name('dashboard');
 
+
+    //category paths for admin
+    Route::get('category',[CategoryController::class,'index']);
+
+
     // Logout
-    Route::post('/logout', function (Request $request) {
+    Route::post('logout', function (Request $request) {
 
         Auth::logout();
 

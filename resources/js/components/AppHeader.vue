@@ -1,13 +1,27 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-defineProps({ appName: String, userName: { type: String, default: 'Account' } })
-defineEmits(['toggle', 'logout'])
-const menuOpen = ref(false)
+import { router } from '@inertiajs/vue3'
+
+interface Props {
+  appName?: string
+  userName?: string
+}
+withDefaults(defineProps<Props>(), {
+  appName: 'Gold Shop Management',
+  userName: 'Account',
+})
+
+const emit = defineEmits<{ toggle: [] }>()
+const menuOpen = ref<boolean>(false)
+
+const logout = (): void => {
+  router.post('/logout')
+}
 </script>
 
 <template>
   <header class="app-header navbar navbar-dark bg-primary sticky-top px-3 flex-nowrap">
-    <button class="btn text-white d-lg-none me-2" aria-label="Toggle menu" @click="$emit('toggle')">
+    <button class="btn text-white d-lg-none me-2" aria-label="Toggle menu" @click="emit('toggle')">
       <i class="bi bi-list fs-4"></i>
     </button>
     <a class="navbar-brand fw-semibold me-auto text-truncate" href="/">{{ appName }}</a>
@@ -18,7 +32,7 @@ const menuOpen = ref(false)
       </button>
       <ul class="dropdown-menu dropdown-menu-end end-0" :class="{ show: menuOpen }">
         <li><a class="dropdown-item" href="/profile">Profile</a></li>
-        <li><button class="dropdown-item" @click="$emit('logout'); menuOpen = false">Log out</button></li>
+        <li><button class="dropdown-item" @click="logout(); menuOpen = false">Log out</button></li>
       </ul>
     </div>
   </header>

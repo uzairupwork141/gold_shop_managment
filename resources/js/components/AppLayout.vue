@@ -1,20 +1,37 @@
-<script setup>
-import { ref } from 'vue'
+<script setup lang="ts">
 import AppHeader from './AppHeader.vue'
 import AppSidebar from './AppSidebar.vue'
 import AppFooter from './AppFooter.vue'
 
-defineProps({ appName: { type: String, default: 'My App' }, menu: { type: Array, default: () => [] } })
-const open = ref(false)
+interface Props {
+  appName?: string
+}
+withDefaults(defineProps<Props>(), {
+  appName: 'Gold Shop Management',
+})
+
+interface MenuItem {
+  label: string
+  href: string
+  icon: string
+}
+
+const menu: MenuItem[] = [
+  { label: 'Dashboard', href: '/', icon: 'bi-speedometer2' },
+  { label: 'Products', href: '/products', icon: 'bi-gem' },
+  { label: 'Category', href: '/category', icon: 'bi-tags' },
+  { label: 'Sales', href: '/sales', icon: 'bi-cart' },
+  { label: 'Customers', href: '/customers', icon: 'bi-people' },
+  { label: 'Settings', href: '/settings', icon: 'bi-gear' },
+]
 </script>
 
 <template>
-  <div class="app-shell">
-    <AppHeader :app-name="appName" @toggle="open = !open" />
-    <div class="app-body">
-      <AppSidebar :menu="menu" :open="open" @close="open = false" />
-      <div v-if="open" class="app-backdrop d-lg-none" @click="open = false"></div>
-      <main class="app-main p-3 p-md-4"><slot /></main>
+  <div class="d-flex flex-column min-vh-100">
+    <AppHeader :app-name="appName" />
+    <div class="d-flex flex-grow-1">
+      <AppSidebar :menu="menu" />
+      <main class="flex-grow-1 p-4"><slot /></main>
     </div>
     <AppFooter :app-name="appName" />
   </div>

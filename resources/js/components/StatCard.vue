@@ -1,5 +1,10 @@
-<script setup>
-defineProps({ label: String, value: [String, Number], icon: String })
+<script setup lang="ts">
+interface Props {
+  label: string
+  value: string | number
+  icon: string
+}
+defineProps<Props>()
 </script>
 
 <template>

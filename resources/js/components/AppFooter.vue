@@ -1,6 +1,9 @@
-<script setup>
-defineProps({ appName: String })
-const year = new Date().getFullYear()
+<script setup lang="ts">
+interface Props {
+  appName?: string
+}
+withDefaults(defineProps<Props>(), { appName: 'Gold Shop Management' })
+const year: number = new Date().getFullYear()
 </script>
 
 <template>

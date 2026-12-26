@@ -1,9 +1,19 @@
-<script setup>
-defineProps({
-  variant: { type: String, default: 'primary' },
-  type: { type: String, default: 'button' },
-  loading: Boolean,
-  disabled: Boolean
+<script setup lang="ts">
+import type { ButtonHTMLAttributes } from 'vue'
+
+type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark' | 'outline-primary' | 'outline-secondary' | 'outline-danger'
+type ButtonType = NonNullable<ButtonHTMLAttributes['type']>
+interface Props {
+  variant?: ButtonVariant
+  type?: ButtonType
+  loading?: boolean
+  disabled?: boolean
+}
+withDefaults(defineProps<Props>(), {
+  variant: 'primary',
+  type: 'button',
+  loading: false,
+  disabled: false,
 })
 </script>
 
